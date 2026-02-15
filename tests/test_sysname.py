@@ -1,6 +1,12 @@
 import os
 import sys
-from unittest import TestCase
+import importlib
+
+modules_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(modules_path, 'src'))
+sys.path.insert(0, os.path.join(modules_path, 'tests'))
+
+import tests.mock_tables.dbconnector
 
 from unittest import TestCase
 
@@ -15,6 +21,8 @@ from sonic_ax_impl.mibs.ietf import rfc1213
 class TestGetNextPDU(TestCase):
     @classmethod
     def setUpClass(cls):
+        tests.mock_tables.dbconnector.load_database_config()
+        importlib.reload(rfc1213)
         cls.lut = MIBTable(rfc1213.SysNameMIB)
         for updater in cls.lut.updater_instances:
             updater.reinit_data()
