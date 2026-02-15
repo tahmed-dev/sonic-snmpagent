@@ -9,6 +9,10 @@ else:
 
 modules_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(modules_path, 'src'))
+sys.path.insert(0, os.path.join(modules_path, 'tests'))
+
+import tests.mock_tables.dbconnector
+import tests.mock_tables.multi_asic
 
 from sonic_ax_impl.mibs.ietf.rfc4292 import RouteUpdater
 

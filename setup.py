@@ -9,6 +9,7 @@ test_deps = [
     'mockredispy>=2.9.3',
     'pytest',
     'pytest-cov',
+    'pytest-xdist',
     'swsssdk>=2.0.1',
 ]
 
@@ -27,6 +28,7 @@ setup(
     packages=find_packages('src'),
     extras_require={
         'high_perf': high_performance_deps,
+        'testing': test_deps,
     },
     license='Apache 2.0',
     author='SONiC Team',

@@ -23,6 +23,7 @@ class TestForwardMIB(TestCase):
     def setUpClass(cls):
         cls.lut = MIBTable(SonicMIB)
         for updater in cls.lut.updater_instances:
+            updater.reinit_data()
             updater.update_data()
 
     def test_network_order(self):

@@ -6,6 +6,9 @@ modules_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(modules_path, 'src'))
 sys.path.insert(0, os.path.join(modules_path, 'tests'))
 
+import tests.mock_tables.dbconnector
+import tests.mock_tables.multi_asic
+
 from unittest import TestCase
 from unittest.mock import patch, mock_open
 
@@ -24,6 +27,7 @@ class TestSonicMIB(TestCase):
     def setUpClass(cls):
         cls.lut = MIBTable(SonicMIB)
         for updater in cls.lut.updater_instances:
+            updater.reinit_data()
             updater.update_data()
 
     def test_getpdu_established(self):
