@@ -23,6 +23,8 @@ class TestForwardMIB(TestCase):
     @classmethod
     def setUpClass(cls):
         cls.lut = MIBTable(SonicMIB)
+        for updater in cls.lut.updater_instances:
+            updater.update_data()
 
     def test_update(self):
         for updater in self.lut.updater_instances:
