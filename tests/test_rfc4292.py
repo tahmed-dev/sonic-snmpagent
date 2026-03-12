@@ -19,7 +19,7 @@ from sonic_ax_impl.mibs.ietf.rfc4292 import RouteUpdater
 class TestRouteUpdater(TestCase):
 
     @mock.patch('sonic_py_common.multi_asic.get_all_namespaces', mock.MagicMock(return_value=({"front_ns": ['']})))
-    @mock.patch('swsscommon.swsscommon.SonicV2Connector.get_all', mock.MagicMock(return_value=({"nexthop": "10.0.0.1", "ifname": "Ethernet0"})))
+    @mock.patch('sonic_ax_impl.mibs.SonicV2Connector.get_all', mock.MagicMock(return_value=({"nexthop": "10.0.0.1", "ifname": "Ethernet0"})))
     def test_RouteUpdater_route_has_next_hop_and_iframe(self):
         updater = RouteUpdater()
 
@@ -33,7 +33,7 @@ class TestRouteUpdater(TestCase):
         self.assertTrue(updater.route_dest_list[0] == (0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 1))
 
     @mock.patch('sonic_py_common.multi_asic.get_all_namespaces', mock.MagicMock(return_value=({"front_ns": ['']})))
-    @mock.patch('swsscommon.swsscommon.SonicV2Connector.get_all', mock.MagicMock(return_value=({"ifname": "Ethernet0"})))
+    @mock.patch('sonic_ax_impl.mibs.SonicV2Connector.get_all', mock.MagicMock(return_value=({"ifname": "Ethernet0"})))
     def test_RouteUpdater_route_no_next_hop(self):
         updater = RouteUpdater()
 
@@ -49,7 +49,7 @@ class TestRouteUpdater(TestCase):
         self.assertTrue(len(updater.route_dest_list) == 0)
 
     @mock.patch('sonic_py_common.multi_asic.get_all_namespaces', mock.MagicMock(return_value=({"front_ns": ['']})))
-    @mock.patch('swsscommon.swsscommon.SonicV2Connector.get_all', mock.MagicMock(return_value=({"nexthop": "10.0.0.1"})))
+    @mock.patch('sonic_ax_impl.mibs.SonicV2Connector.get_all', mock.MagicMock(return_value=({"nexthop": "10.0.0.1"})))
     def test_RouteUpdater_route_no_iframe(self):
         updater = RouteUpdater()
 
